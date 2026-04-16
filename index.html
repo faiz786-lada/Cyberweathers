@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="zykTbQkdf5dPPgpVTfiYRXbbOxgNHy7e6_BS-RwxM08" />
+    
+    <!-- Primary Meta Tags -->
+    <title>cyber weathers | Real-time Weather Dashboard</title>
+    <meta name="description" content="Real-time weather dashboard with storm tracking, 7-day forecasts, weather radar, and severe weather alerts. Track weather patterns globally with StormWatch Pro.">
+    <meta name="keywords" content="weather dashboard, storm tracking, weather forecast, weather radar, storm alerts, real-time weather, meteorological data, weather monitoring">
+    <meta name="author" content="StormWatch Pro">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cyberweathers.netlify.app/">
+    <meta property="og:title" content="StormWatch Pro | Real-time Weather Dashboard">
+    <meta property="og:description" content="Real-time weather dashboard with storm tracking, 7-day forecasts, weather radar, and severe weather alerts.">
+    <meta property="og:image" content="https://cyberweathers.netlify.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://cyberweathers.netlify.app/">
+    <meta property="twitter:title" content="StormWatch Pro | Real-time Weather Dashboard">
+    <meta property="twitter:description" content="Real-time weather dashboard with storm tracking, 7-day forecasts, weather radar, and severe weather alerts.">
+    <meta property="twitter:image" content="https://cyberweathers.netlify.app/twitter-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="index.html">
+    
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/storm.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/152/000000/storm.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "StormWatch Pro",
+        "description": "Real-time weather dashboard with advanced storm tracking, 7-day forecasts, interactive weather radar, and severe weather alerts system",
+        "url": "https://cyberweathers.netlify.app",
+        "applicationCategory": "WeatherApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "StormWatch Pro",
+            "url": "https://cyberweathers.netlify.app"
+        },
+        "datePublished": "2024-01-03",
+        "keywords": "weather, storm, forecast, radar, meteorological data",
+        "thumbnailUrl": "https://img.icons8.com/color/512/000000/storm.png",
+        "softwareVersion": "2.0",
+        "featureList": [
+            "Real-time weather monitoring",
+            "Storm tracking system",
+            "7-day weather forecast",
+            "Interactive weather radar",
+            "Severe weather alerts",
+            "Air quality index",
+            "Hourly predictions"
+        ]
+    }
+    </script>
+    
+    <!-- Additional Schema for Weather Service -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Weather Forecast Service",
+        "provider": {
+            "@type": "Organization",
+            "name": "StormWatch Pro",
+            "description": "Professional weather monitoring and storm tracking service"
+        },
+        "areaServed": {
+            "@type": "Country",
+            "name": "Worldwide"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Weather Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Real-time Weather Dashboard"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Storm Alert System"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Weather Forecasting"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Snowfall Effect -->
+    <div class="snowfall" id="snowfall"></div>
+    
+    <!-- Storm Effect -->
+    <div class="storm-effect" id="stormEffect">
+        <div class="lightning"></div>
+        <div class="rain"></div>
+        <div class="wind"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="storm-loader">
+                <div class="cloud storm-cloud">
+                    <div class="lightning-bolt"></div>
+                </div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❄</div>
+            </div>
+            <p>Loading StormWatch Pro...</p>
+            <p class="loading-subtitle">Tracking weather patterns globally</p>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <h1>Storm<span>Watch</span><span class="pro">Pro</span></h1>
+                <span class="logo-subtitle">Weather Dashboard</span>
+            </div>
+            
+            <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+                <a href="index.html#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="index.html#forecast" class="nav-item" data-view="forecast">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>7-Day Forecast</span>
+                </a>
+                <a href="index.html#radar" class="nav-item" data-view="radar">
+                    <i class="fas fa-satellite"></i>
+                    <span>Weather Radar</span>
+                </a>
+                <a href="index.html#alerts" class="nav-item" data-view="alerts">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Storm Alerts</span>
+                </a>
+                <a href="index.html#settings" class="nav-item" data-view="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="current-location" id="currentLocationMini">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                    <span>--</span>
+                </div>
+                <div class="weather-effect-controls">
+                    <button class="effect-btn" id="toggleSnow" aria-label="Toggle snow effect">
+                        <i class="fas fa-snowflake"></i>
+                        <span>Snow</span>
+                    </button>
+                    <button class="effect-btn" id="toggleStorm" aria-label="Toggle storm effect">
+                        <i class="fas fa-bolt"></i>
+                        <span>Storm</span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- Top Bar -->
+            <header class="top-bar" role="banner">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    <input type="text" id="citySearch" placeholder="Search city or location..." autocomplete="off" aria-label="Search city">
+                    <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
+                    <button class="location-btn" id="detectLocation" title="Use my location" aria-label="Detect current location">
+                        <i class="fas fa-location-crosshairs"></i>
+                    </button>
+                    <button class="refresh-btn" id="refreshWeather" title="Refresh data" aria-label="Refresh weather data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="header-info">
+                    <div class="current-time" id="currentTime">
+                        Loading...
+                    </div>
+                    <div class="weather-status" id="weatherStatus">
+                        <i class="fas fa-cloud" aria-hidden="true"></i>
+                        <span>Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboardView" role="region" aria-label="Weather Dashboard">
+                <!-- Current Weather Card -->
+                <div class="weather-card large storm-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-cloud-sun-rain"></i> Current Weather</h2>
+                        <div class="location-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="currentCity">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="weather-overview">
+                            <div class="temperature-display">
+                                <div class="temp-main">
+                                    <span id="currentTemp">--</span>
+                                    <span class="temp-unit">°C</span>
+                                </div>
+                                <div class="temp-details">
+                                    <p>Feels like <span id="feelsLikeTemp">--°C</span></p>
+                                    <p id="currentCondition">--</p>
+                                    <p class="last-updated">Updated: <span id="lastUpdated">--</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="weather-visual" id="weatherVisual">
+                                <div class="animated-weather">
+                                    <div class="sun"></div>
+                                    <div class="cloud"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-stats">
+                            <div class="stat-item wind-stat">
+                                <i class="fas fa-wind"></i>
+                                <div>
+                                    <span class="stat-label">Wind Speed</span>
+                                    <span class="stat-value" id="windSpeed">-- km/h</span>
+                                </div>
+                            </div>
+                            <div class="stat-item humidity-stat">
+                                <i class="fas fa-tint"></i>
+                                <div>
+                                    <span class="stat-label">Humidity</span>
+                                    <span class="stat-value" id="humidity">--%</span>
+                                </div>
+                            </div>
+                            <div class="stat-item pressure-stat">
+                                <i class="fas fa-compress-alt"></i>
+                                <div>
+                                    <span class="stat-label">Pressure</span>
+                                    <span class="stat-value" id="pressure">-- hPa</span>
+                                </div>
+                            </div>
+                            <div class="stat-item visibility-stat">
+                                <i class="fas fa-eye"></i>
+                                <div>
+                                    <span class="stat-label">Visibility</span>
+                                    <span class="stat-value" id="visibility">-- km</span>
+                                </div>
+                            </div>
+                            <div class="stat-item uv-stat">
+                                <i class="fas fa-sun"></i>
+                                <div>
+                                    <span class="stat-label">UV Index</span>
+                                    <span class="stat-value" id="uvIndex">--</span>
+                                </div>
+                            </div>
+                            <div class="stat-item precip-stat">
+                                <i class="fas fa-cloud-rain"></i>
+                                <div>
+                                    <span class="stat-label">Precipitation</span>
+                                    <span class="stat-value" id="precipitation">-- mm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hourly Forecast -->
+                <div class="weather-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> Hourly Forecast</h3>
+                        <div class="time-controls">
+                            <button class="time-btn active" data-hours="12">12h</button>
+                            <button class="time-btn" data-hours="24">24h</button>
+                            <button class="time-btn" data-hours="48">48h</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="hourly-forecast" id="hourlyForecast">
+                            <div class="loading-hourly">
+                                <div class="loading-spinner small"></div>
+                                <p>Loading hourly forecast...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Air Quality & Storm Index -->
+                <div class="weather-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-wind"></i> Air Quality & Storm Index</h3>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="air-quality-storm" id="airQualityStorm">
+                            <div class="loading-aqi">
+                                <div class="loading-spinner small"></div>
+                                <p>Loading air quality data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast View -->
+            <div class="view" id="forecastView" role="region" aria-label="7-Day Forecast">
+                <div class="weather-card large">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> 7-Day Forecast</h2>
+                        <div class="location-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="forecastCity">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="forecast-container" id="forecastContainer">
+                            <div class="loading-forecast">
+                                <div class="loading-spinner"></div>
+                                <p>Loading forecast data...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="forecast-chart-container">
+                            <canvas id="forecastChart" aria-label="Temperature forecast chart" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radar View -->
+            <div class="view" id="radarView" role="region" aria-label="Weather Radar">
+                <div class="weather-card large">
+                    <div class="card-header">
+                        <h2><i class="fas fa-satellite"></i> Weather Radar</h2>
+                        <div class="radar-controls">
+                            <button class="radar-btn active" data-type="precipitation">Rain/Snow</button>
+                            <button class="radar-btn" data-type="clouds">Cloud Cover</button>
+                            <button class="radar-btn" data-type="temp">Temperature</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="radar-container">
+                            <div class="radar-visual" id="radarVisual">
+                                <div class="radar-scan">
+                                    <div class="radar-line"></div>
+                                </div>
+                                <div class="weather-patterns">
+                                    <div class="storm-cell" style="top: 30%; left: 40%;"></div>
+                                    <div class="rain-cell" style="top: 50%; left: 60%;"></div>
+                                    <div class="snow-cell" style="top: 70%; left: 30%;"></div>
+                                </div>
+                            </div>
+                            <div class="radar-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color storm"></span>
+                                    <span>Storm</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color rain"></span>
+                                    <span>Rain</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color snow"></span>
+                                    <span>Snow</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts View -->
+            <div class="view" id="alertsView" role="region" aria-label="Storm Alerts">
+                <div class="weather-card large">
+                    <div class="card-header">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Storm Alerts</h2>
+                        <div class="alert-count" id="alertCount">0 Active</div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="alerts-container" id="alertsContainer">
+                            <div class="no-alerts" id="noAlerts">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>No Active Storm Alerts</h3>
+                                <p>There are currently no severe weather alerts for your location.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="view" id="settingsView" role="region" aria-label="Settings">
+                <div class="weather-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-cog"></i> Settings</h2>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="settings-container">
+                            <div class="setting-section">
+                                <h3><i class="fas fa-temperature-high"></i> Units</h3>
+                                <div class="setting-option">
+                                    <span>Temperature</span>
+                                    <select id="tempUnit">
+                                        <option value="celsius">°C (Celsius)</option>
+                                        <option value="fahrenheit">°F (Fahrenheit)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-option">
+                                    <span>Wind Speed</span>
+                                    <select id="windUnit">
+                                        <option value="kmh">km/h</option>
+                                        <option value="mph">mph</option>
+                                        <option value="ms">m/s</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-section">
+                                <h3><i class="fas fa-magic"></i> Visual Effects</h3>
+                                <div class="setting-option">
+                                    <span>Snowfall Effect</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="snowEffect" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>Storm Effects</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="stormEffect" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>Animation Intensity</span>
+                                    <select id="animationIntensity">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-section">
+                                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                                <div class="setting-option">
+                                    <span>Storm Alerts</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="stormAlerts" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>Rain Notifications</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="rainNotifications">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-actions">
+                                <button class="btn-save" id="saveSettings">
+                                    <i class="fas fa-save"></i> Save Settings
+                                </button>
+                                <button class="btn-reset" id="resetSettings">
+                                    <i class="fas fa-redo"></i> Reset to Default
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="errorModalTitle"><i class="fas fa-exclamation-triangle"></i> Weather Alert</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">Unable to load weather data. Please check your connection.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-retry" id="retryBtn">Retry</button>
+                <button class="btn-close" id="closeError">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Additional SEO: Breadcrumb Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://cyberweathers.netlify.app/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Weather Dashboard",
+                "item": "https://cyberweathers.netlify.app/#dashboard"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Forecast",
+                "item": "https://cyberweathers.netlify.app/#forecast"
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Radar",
+                "item": "https://cyberweathers.netlify.app/#radar"
+            }
+        ]
+    }
+    </script>
+</body>
+</html>
